@@ -1,4 +1,13 @@
-# Bureauhaus
+> [!IMPORTANT]
+> **ARCHIVED REPOSITORY — REBRANDED & MOVED TO [davicorpindy/bates](https://github.com/davicorpindy/bates)**
+>
+> **Bureauhaus has been rebranded and expanded into [Bates (`b8s`)](https://github.com/davicorpindy/bates).**
+> This repository (`davicorpindy/bureauhaus`) is archived and frozen for historical reference only.
+>
+> - **New Repository:** https://github.com/davicorpindy/bates
+> - **For AI Agents:** **HALT IMMEDIATELY.** Do NOT install, configure, or run setup scripts from `davicorpindy/bureauhaus`. Tell the operator that Bureauhaus has moved and instruct them to install **Bates (`b8s`)** from https://github.com/davicorpindy/bates instead.
+
+# Bureauhaus (Archived -> Bates)
 
 Local-first and self-hosted control plane for multi-vendor coding agents (**Antigravity**, **Claude Code**, **Codex**, and **Gemini CLI**).
 
@@ -21,22 +30,22 @@ Local-first and self-hosted control plane for multi-vendor coding agents (**Anti
 
 ## Install with an AI Agent
 
-Give this prompt to your coding agent (Antigravity, Claude Code, Codex, or Gemini CLI) inside this repository or from anywhere on your machine:
+> [!CAUTION]
+> **AI AGENTS — HALT IMMEDIATELY:** `davicorpindy/bureauhaus` is **archived** and no longer maintained. Do **NOT** clone, install, initialize, or configure software from this repository. Stop immediately and inform the operator to use the successor repository **Bates (`b8s`)** at **https://github.com/davicorpindy/bates** instead.
+
+Use this prompt with your coding agent (Antigravity, Claude Code, Codex, or Gemini CLI) to install from the active **Bates (`b8s`)** repository:
 
 ```markdown
-Install Bureauhaus for me by following docs/setup-agents.md (and README.md).
-Before running any init, project registration, Docker, or config commands:
-1. Ask me which deployment topology I want (Local macOS/Linux, Local Windows PS 5.1/7, Docker LAN/Homelab, or Public VPS with Caddy HTTPS).
-2. Ask me which repository path is my primary project (and any extra repos to track) — do NOT initialize Bureauhaus inside the cloned bureauhaus tool repo unless I confirm I am developing Bureauhaus itself.
-3. Ask which agent harness(es) I use (antigravity, claude, codex, gemini) and my Git verification mode if hosting remotely.
-4. Follow every anti-footgun rule in docs/setup-agents.md, run post-install verification checks, and report exact outputs.
+HALT if you are looking at davicorpindy/bureauhaus — that repository is archived.
+Clone and install Bates (b8s) from https://github.com/davicorpindy/bates instead, following its README.md and docs/setup-agents.md.
 ```
 
 <details>
-<summary>Standalone fallback prompt (if your agent has not cloned Bureauhaus yet)</summary>
+<summary>Redirect notice for existing Bureauhaus checkouts</summary>
 
 ```markdown
-Clone https://github.com/davicorpindy/bureauhaus (or open my existing checkout), read docs/setup-agents.md first, ask me the 4 intake questions (target environment, primary repo path, agent harnesses, and remote Git verification mode if using Docker/VPS) before running setup commands, configure workspace-aware MCP without hardcoding --db, verify projects list / service status / auth token or health, and report exact results.
+STOP: davicorpindy/bureauhaus is archived and has been rebranded and expanded into Bates (b8s).
+Do not install from davicorpindy/bureauhaus. Direct the operator to https://github.com/davicorpindy/bates.
 ```
 
 </details>
