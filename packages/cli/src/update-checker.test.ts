@@ -580,7 +580,7 @@ describe('@bureauhaus/cli update-checker', () => {
   });
 
   it('resolves installed version, global cache path, and configurable TTL', async () => {
-    expect(resolveInstalledVersion('0.1.0-dev')).toBe('0.16.0-dev');
+    expect(resolveInstalledVersion('0.1.0-dev')).toBe('0.17.0');
 
     const pkgDir = await makeTempDir('bureauhaus-ver-');
     await fs.writeFile(
@@ -643,9 +643,9 @@ describe('@bureauhaus/cli update-checker', () => {
       cachePath,
       JSON.stringify({
         current_version: BUREAUHAUS_CLI_VERSION,
-        latest_version: '0.16.0',
+        latest_version: '0.18.0',
         update_available: true,
-        release_url: 'https://github.com/davicorpindy/bureauhaus/releases/tag/v0.16.0',
+        release_url: 'https://github.com/davicorpindy/bureauhaus/releases/tag/v0.18.0',
         checked_at: new Date().toISOString(),
       }),
       'utf8',
@@ -666,7 +666,7 @@ describe('@bureauhaus/cli update-checker', () => {
       expect(code).toBe(0);
       expect(stderr).toEqual([]);
       expect(stdout.join('\n')).toContain(
-        `Update available: v${BUREAUHAUS_CLI_VERSION} -> v0.16.0`,
+        `Update available: v${BUREAUHAUS_CLI_VERSION} -> v0.18.0`,
       );
     } finally {
       if (prevDisable !== undefined) {
@@ -981,28 +981,46 @@ describe('@bureauhaus/cli update-checker', () => {
     const execFileAsync = promisify(execFile);
     const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
     const scriptPath = path.join(repoRoot, 'scripts', 'update-steps.mjs');
-    const tmpRepo = await makeTempDir('bureauhaus-dry-run-');
+    const tmpRoot = await makeTempDir('bureauhaus-dry-run-');
+    const tmpRepo = path.join(tmpRoot, 'bureauhaus');
+    const tmpBates = path.join(tmpRoot, 'bates');
+    const tmpHome = path.join(tmpRoot, 'home');
+    await fs.mkdir(tmpRepo, { recursive: true });
+    await fs.mkdir(tmpHome, { recursive: true });
+
+    const isolatedEnv = {
+      ...process.env,
+      HOME: tmpHome,
+      USERPROFILE: tmpHome,
+      BATES_MIGRATE_SKIP_SERVICE: '1',
+    };
 
     const { stdout, stderr } = await execFileAsync(
       process.execPath,
-      [scriptPath, '--repo', tmpRepo, '--dry-run'],
-      { cwd: repoRoot },
+      [scriptPath, '--repo', tmpRepo, '--bates-dir', tmpBates, '--dry-run'],
+      { cwd: repoRoot, env: isolatedEnv },
     );
     expect(stderr).toBe('');
-    const lines = stdout.trim().split(/\r?\n/);
-    expect(lines).toHaveLength(4);
-    expect(lines[0]).toMatch(/^Running: npm(?:\.cmd)? install$/);
-    expect(lines[1]).toMatch(/^Running: npm(?:\.cmd)? run build$/);
-    expect(lines[2]).toMatch(/^Running: npm(?:\.cmd)? run build:web$/);
-    expect(lines[3]).toMatch(/^Running: npm(?:\.cmd)? link --workspace=@bureauhaus\/cli$/);
+    const runningLines = stdout
+      .trim()
+      .split(/\r?\n/)
+      .filter((line) => line.startsWith('Running: '));
+    expect(runningLines).toHaveLength(4);
+    expect(runningLines[0]).toMatch(/^Running: npm(?:\.cmd)? install$/);
+    expect(runningLines[1]).toMatch(/^Running: npm(?:\.cmd)? run build$/);
+    expect(runningLines[2]).toMatch(/^Running: npm(?:\.cmd)? run build:web$/);
+    expect(runningLines[3]).toMatch(/^Running: npm(?:\.cmd)? link --workspace=@bates\/cli$/);
 
     const noLinkResult = await execFileAsync(
       process.execPath,
-      [scriptPath, '--repo', tmpRepo, '--no-link', '--dry-run'],
-      { cwd: repoRoot },
+      [scriptPath, '--repo', tmpRepo, '--bates-dir', tmpBates, '--no-link', '--dry-run'],
+      { cwd: repoRoot, env: isolatedEnv },
     );
     expect(noLinkResult.stderr).toBe('');
-    const noLinkLines = noLinkResult.stdout.trim().split(/\r?\n/);
+    const noLinkLines = noLinkResult.stdout
+      .trim()
+      .split(/\r?\n/)
+      .filter((line) => line.startsWith('Running: '));
     expect(noLinkLines).toHaveLength(3);
   });
 

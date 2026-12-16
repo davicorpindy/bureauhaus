@@ -11,3 +11,4 @@ dist-web/
 coverage/
 .cache/
 *.tsbuildinfo
+.bates-migrated.json

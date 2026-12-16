@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.17.0] - 2026-12-16
+
+- **Automated Migration Bridge to Bates (`b8s`)**: Final transition release of `bureauhaus` that automatically migrates existing `bureauhaus` installations to [`davicorpindy/bates`](https://github.com/davicorpindy/bates) (`b8s` / `bates`).
+- **Cross-Platform State, Service & Config Migration (`scripts/update-steps.mjs`)**: Clones or fast-forwards `bates`, non-destructively copies `~/.bureauhaus/{auth-token,projects.json}` to `~/.bates/`, uninstalls the legacy Bureauhaus OS service before installing and starting the Bates service, builds and links `@bates/cli`, rewrites legacy `~/.gemini/config/mcp_config.json` paths (stripping UTF-8 BOM if present), and installs a zero-dependency CLI forwarder in the legacy checkout.
+
 ## [0.16.0-dev]
 
 - **Auto Idle-to-Offline Agent Retirement (`core`, `server`)**: Added automatic idle agent retirement (`600s` subagent / `1800s` PM TTLs) with lazy sweep + 30 s server sweeper, `agent.offline` SSE events, active-only `/api/agents` default (`?include_offline=1` opt-in), and manual `retireAgent` / `retireIdleAgents` endpoints (`POST /api/agents/:id/offline`, `POST /api/agents/retire-idle`).
